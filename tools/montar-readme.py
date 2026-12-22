@@ -55,7 +55,7 @@ Tiro ideias do papel usando IA como parceira de desenvolvimento. Descrevo o que 
 - **[Poupa](https://poupa-money-buddy.lovable.app)** ([código](https://github.com/E-A-D-S/poupa-money-buddy)): app de finanças que ajuda a decidir antes de gastar. Feito com vibe coding, com os prompts abertos no repositório.
 - **[Pedix](https://pedix-sigma.vercel.app)**: app de delivery com cardápio, carrinho, checkout e painel do dono. É uma demonstração, com dados fictícios.
 - **[JobMatch](https://jobmatch-career-spark.lovable.app)**: organiza a trajetória profissional em um perfil estruturado. O gerador de currículo e a análise para sistemas de triagem estão em construção.
-- **[Clínica Escola](https://clinica-ulbra.onrender.com)** ([código](https://github.com/E-A-D-S/clinica-ulbra)): meu TCC, modernizado com IA em 2026, com papéis de acesso, 2FA e LGPD. O primeiro acesso pode demorar até 1 minuto.
+- **[Clínica Escola](https://clinica-ulbra.onrender.com)** ([código](https://github.com/E-A-D-S/clinica-ulbra)): meu [TCC de 2022](https://github.com/E-A-D-S/projeto-final-tcc), modernizado com IA em 2026, com papéis de acesso, 2FA e LGPD. O primeiro acesso pode demorar até 1 minuto.
 - **[API de viagens](https://github.com/E-A-D-S/Journey-Rocketseat-TripUsecase)**: API REST em C# .NET com JWT, versões de rota e testes.
 
 Também tenho formação em segurança da informação pelo programa Hackers do Bem.
