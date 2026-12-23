@@ -19,17 +19,6 @@ Na primeira vez ele baixa quatro fontes livres (OFL) do Google Fonts para `tools
 
 Todo número, rota, preço ou frase que aparece dentro de uma animação precisa ter a fonte anotada em `dados.py`, na lista acima de `PROJETOS`.
 
-## Quando o visual novo da Clínica Escola for publicado
-Em `dados.py`, na linha `"clinica"` de `PROJETOS`:
-
-1. Troque o link do cartão (terceiro item) por `https://clinica-ulbra.onrender.com`.
-2. Troque o texto (último item) por:
-
-   ```
-   **[Clínica Escola](https://clinica-ulbra.onrender.com)** ([código](https://github.com/E-A-D-S/clinica-ulbra)). Meu TCC de 2022, um sistema de gestão de pacientes, refeito com IA em 2026: papéis de acesso, 2FA, LGPD e visual novo. A hospedagem é gratuita e pode levar até 2 minutos para abrir. Projeto de portfólio, não é o site oficial da clínica.
-   ```
-3. Rode `python3 tools/montar-readme.py`.
-
 ## A regra do desenho
 Uma letra do nome (O, D ou P) é a janela. Ela abre e as outras cedem espaço, sem deformar o traço. O bloco laranja é o pedido: só ele usa essa cor de destaque.
 
