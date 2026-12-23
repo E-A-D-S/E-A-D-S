@@ -1,69 +1,55 @@
-<p align="center">
-  <img src="assets/capa.svg" width="100%" alt="Eduardo Araújo. IA, vibe coding, low-code e nuvem AWS. Da ideia à IA, da IA ao código, do código à nuvem.">
-</p>
+<p><a href="https://portfolio-eduardo-nu.vercel.app"><picture><source media="(max-width: 940px)" srcset="assets/cenas/capa-estreita.svg"><img src="assets/cenas/capa.svg" width="100%" align="top" alt="Eduardo Araújo. IA, vibe coding, low-code e nuvem AWS. Animação: o pedido “Quero criar um aplicativo” vira a tela do app Poupa e, depois, cinco serviços da AWS trabalhando em sequência."></picture></a><a href="https://portfolio-eduardo-nu.vercel.app"><picture><source media="(max-width: 940px)" srcset="assets/cenas/portfolio-estreito.svg"><img src="assets/cenas/portfolio.svg" width="100%" align="top" alt="Abrir o portfólio"></picture></a></p>
 
-Tiro ideias do papel usando IA como parceira de desenvolvimento. Descrevo o que preciso, construo com o Claude Code e o Lovable, automatizo com o n8n e publico na nuvem. Sou formado em Sistemas de Informação pela ULBRA e já passei por suporte, infraestrutura e desenvolvimento. Hoje estudo nuvem a fundo.
+**Eu descrevo, a IA constrói comigo e a nuvem põe no ar.** Uso o Claude Code e o Lovable para tirar ideias do papel, automatizo com o n8n e publico na AWS.
 
-<p align="center">
-  <a href="https://portfolio-eduardo-nu.vercel.app"><img src="assets/contato/portfolio.svg" height="36" alt="Portfólio"></a>
-  <a href="https://www.linkedin.com/in/eduardoa-s/"><img src="assets/contato/linkedin.svg" height="36" alt="LinkedIn"></a>
-  <a href="mailto:eduardoeko7@gmail.com"><img src="assets/contato/gmail.svg" height="36" alt="E-mail"></a>
-  <a href="https://wa.me/5551998962893"><img src="assets/contato/whatsapp.svg" height="36" alt="WhatsApp"></a>
-  <a href="https://www.instagram.com/eduardoaraujodossantos93/"><img src="assets/contato/instagram.svg" height="36" alt="Instagram"></a>
-</p>
-
-## Certificações AWS
-
-<p align="center">
-  <a href="https://www.credly.com/users/eduardo-araujo-dos-santos"><img src="https://images.credly.com/images/4d4693bb-530e-4bca-9327-de07f3aa2348/image.png" width="30%" alt="AWS Certified AI Practitioner"></a>
-  <a href="https://www.credly.com/users/eduardo-araujo-dos-santos"><img src="https://images.credly.com/images/00634f82-b07f-4bbd-a6bb-53de397fc3a6/image.png" width="30%" alt="AWS Certified Cloud Practitioner"></a>
-  <a href="https://www.credly.com/users/eduardo-araujo-dos-santos"><img src="assets/badges/aws-restart-graduate.png" width="30%" alt="AWS re/Start Graduate"></a>
-</p>
-
-<p align="center">AI Practitioner e Cloud Practitioner válidas até 2029. <a href="https://www.credly.com/users/eduardo-araujo-dos-santos">Conferir no Credly</a></p>
-
-## O que eu uso
-
-**IA, vibe coding e low-code**
+Sou formado em Sistemas de Informação pela ULBRA e já passei por suporte, infraestrutura e desenvolvimento. Hoje estudo nuvem a fundo.
 
 <p>
-  <img src="assets/stack/claude-code.svg" width="92" alt="Claude Code">
-  <img src="assets/stack/chatgpt.svg" width="92" alt="ChatGPT">
-  <img src="assets/stack/lovable.svg" width="92" alt="Lovable">
-  <img src="assets/stack/n8n.svg" width="92" alt="n8n">
-  <img src="assets/stack/ollama.svg" width="92" alt="Ollama">
-  <img src="assets/stack/openrouter.svg" width="92" alt="OpenRouter">
+  <a href="https://www.linkedin.com/in/eduardoa-s/"><img src="assets/cenas/contato-linkedin.svg" height="44" alt="LinkedIn"></a>
+  <a href="mailto:eduardoeko7@gmail.com"><img src="assets/cenas/contato-email.svg" height="44" alt="E-mail"></a>
+  <a href="https://wa.me/5551998962893"><img src="assets/cenas/contato-whatsapp.svg" height="44" alt="WhatsApp"></a>
+  <a href="https://www.instagram.com/eduardoaraujodossantos93/"><img src="assets/cenas/contato-instagram.svg" height="44" alt="Instagram"></a>
 </p>
 
-**Nuvem e dados**
+<h3><picture><source media="(max-width: 940px)" srcset="assets/cenas/titulo-certificacoes-estreito.svg"><img src="assets/cenas/titulo-certificacoes.svg" width="100%" align="top" alt="Certificações"></picture></h3>
 
-<p>
-  <img src="assets/stack/aws.svg" width="92" alt="AWS">
-  <img src="assets/stack/docker.svg" width="92" alt="Docker">
-  <img src="assets/stack/vercel.svg" width="92" alt="Vercel">
-  <img src="assets/stack/supabase.svg" width="92" alt="Supabase">
-  <img src="assets/stack/postgresql.svg" width="92" alt="PostgreSQL">
-  <img src="assets/stack/mysql.svg" width="92" alt="MySQL">
-</p>
+<p><a href="https://www.credly.com/users/eduardo-araujo-dos-santos"><picture><source media="(max-width: 940px)" srcset="assets/cenas/cert-ai-estreito.svg"><img src="assets/cenas/cert-ai.svg" width="100%" align="top" alt="AWS Certified AI Practitioner, de dezembro de 2026, válida até 2029"></picture></a><a href="https://www.credly.com/users/eduardo-araujo-dos-santos"><picture><source media="(max-width: 940px)" srcset="assets/cenas/cert-cloud-estreito.svg"><img src="assets/cenas/cert-cloud.svg" width="100%" align="top" alt="AWS Certified Cloud Practitioner, de outubro de 2026, válida até 2029"></picture></a><a href="https://www.credly.com/users/eduardo-araujo-dos-santos"><picture><source media="(max-width: 940px)" srcset="assets/cenas/cert-restart-estreito.svg"><img src="assets/cenas/cert-restart.svg" width="100%" align="top" alt="AWS re/Start Graduate, programa de formação em nuvem concluído"></picture></a></p>
 
-**Código**
-
-<p>
-  <img src="assets/stack/python.svg" width="92" alt="Python">
-  <img src="assets/stack/typescript.svg" width="92" alt="TypeScript">
-  <img src="assets/stack/dotnet.svg" width="92" alt="C# e .NET">
-  <img src="assets/stack/angular.svg" width="92" alt="Angular">
-  <img src="assets/stack/laravel.svg" width="92" alt="Laravel">
-  <img src="assets/stack/git.svg" width="92" alt="Git">
-</p>
-
-## Projetos para ver
-
-- **[Contador de acessos na AWS](https://github.com/E-A-D-S/FORGE-CONTADOR-DE-ACESSOS)**: contador de interessados sem servidor, com fila, Lambda, DynamoDB e toda a infraestrutura em CloudFormation. Trabalho em equipe na Escola da Nuvem.
-- **[Poupa](https://poupa-money-buddy.lovable.app)** ([código](https://github.com/E-A-D-S/poupa-money-buddy)): app de finanças que ajuda a decidir antes de gastar. Feito com vibe coding, com os prompts abertos no repositório.
-- **[Pedix](https://pedix-sigma.vercel.app)**: app de delivery com cardápio, carrinho, checkout e painel do dono. É uma demonstração, com dados fictícios.
-- **[JobMatch](https://jobmatch-career-spark.lovable.app)**: organiza a trajetória profissional em um perfil estruturado. O gerador de currículo e a análise para sistemas de triagem estão em construção.
-- **[Clínica Escola](https://clinica-ulbra.onrender.com)** ([código](https://github.com/E-A-D-S/clinica-ulbra)): meu [TCC de 2022](https://github.com/E-A-D-S/projeto-final-tcc), modernizado com IA em 2026, com papéis de acesso, 2FA e LGPD. O primeiro acesso pode demorar até 1 minuto.
-- **[API de viagens](https://github.com/E-A-D-S/Journey-Rocketseat-TripUsecase)**: API REST em C# .NET com JWT, versões de rota e testes.
+AWS Certified AI Practitioner e AWS Certified Cloud Practitioner, válidas até 2029, e AWS re/Start Graduate. [Conferir no Credly](https://www.credly.com/users/eduardo-araujo-dos-santos).
 
 Também tenho formação em segurança da informação pelo programa Hackers do Bem.
+
+<h3><picture><source media="(max-width: 940px)" srcset="assets/cenas/titulo-ferramentas-estreito.svg"><img src="assets/cenas/titulo-ferramentas.svg" width="100%" align="top" alt="O que eu uso"></picture></h3>
+
+<p><picture><source media="(max-width: 940px)" srcset="assets/cenas/ferramentas-estreito.svg"><img src="assets/cenas/ferramentas.svg" width="100%" align="top" alt="Circuito com as 18 ferramentas da lista abaixo, em quatro etapas: IA e low-code, código, dados e nuvem."></picture></p>
+
+- **IA, vibe coding e low-code:** Claude Code, ChatGPT, Lovable, n8n, Ollama, OpenRouter
+- **Código:** Python, TypeScript, C# e .NET, Angular, Laravel, Git
+- **Dados:** Supabase, PostgreSQL, MySQL
+- **Nuvem:** Docker, AWS, Vercel
+
+<h3><picture><source media="(max-width: 940px)" srcset="assets/cenas/titulo-projetos-estreito.svg"><img src="assets/cenas/titulo-projetos.svg" width="100%" align="top" alt="Projetos"></picture></h3>
+
+<p><a href="https://github.com/E-A-D-S/FORGE-CONTADOR-DE-ACESSOS"><picture><source media="(max-width: 940px)" srcset="assets/cenas/contador-estreito.svg"><img src="assets/cenas/contador.svg" width="100%" align="top" alt="Contador de acessos na AWS. Animação: os cliques esperam na fila do SQS, a Lambda grava em lote e o DynamoDB soma."></picture></a></p>
+
+**[Contador de acessos na AWS](https://github.com/E-A-D-S/FORGE-CONTADOR-DE-ACESSOS)**. Conta interessados sem servidor, com fila, Lambda, DynamoDB e toda a infraestrutura em CloudFormation. Trabalho em equipe na Escola da Nuvem.
+
+<p><a href="https://poupa-money-buddy.lovable.app"><picture><source media="(max-width: 940px)" srcset="assets/cenas/poupa-estreito.svg"><img src="assets/cenas/poupa.svg" width="100%" align="top" alt="Poupa. Animação: a frase “gastei 45 no mercado ontem” se separa em valor, categoria e data."></picture></a></p>
+
+**[Poupa](https://poupa-money-buddy.lovable.app)** ([código](https://github.com/E-A-D-S/poupa-money-buddy)). App de finanças que ajuda a decidir antes de gastar. Feito com vibe coding, com os prompts abertos no repositório.
+
+<p><a href="https://pedix-sigma.vercel.app"><picture><source media="(max-width: 940px)" srcset="assets/cenas/pedix-estreito.svg"><img src="assets/cenas/pedix.svg" width="100%" align="top" alt="Pedix. Animação: um lanche é adicionado e o pedido anda pelo painel do dono até ser finalizado."></picture></a></p>
+
+**[Pedix](https://pedix-sigma.vercel.app)**. App de delivery com cardápio, carrinho, checkout e painel do dono. É uma demonstração, com dados fictícios.
+
+<p><a href="https://github.com/E-A-D-S/clinica-ulbra"><picture><source media="(max-width: 940px)" srcset="assets/cenas/clinica-estreito.svg"><img src="assets/cenas/clinica.svg" width="100%" align="top" alt="Clínica Escola. Animação: a luz atravessa a sala da clínica das 13h às 22h e o abajur acende."></picture></a></p>
+
+**[Clínica Escola](https://github.com/E-A-D-S/clinica-ulbra)**. Meu TCC de 2022, um sistema de gestão de pacientes, refeito com IA em 2026: papéis de acesso, 2FA, LGPD e visual novo. O visual do cartão ainda não foi publicado; a [versão no ar](https://clinica-ulbra.onrender.com) é a anterior e pode demorar até 1 minuto para abrir. Projeto de portfólio, não é o site oficial da clínica.
+
+<p><a href="https://jobmatch-career-spark.lovable.app"><picture><source media="(max-width: 940px)" srcset="assets/cenas/jobmatch-estreito.svg"><img src="assets/cenas/jobmatch.svg" width="100%" align="top" alt="JobMatch. Animação: experiências, formação, cursos e projetos soltos se encaixam em um perfil organizado."></picture></a></p>
+
+**[JobMatch](https://jobmatch-career-spark.lovable.app)**. Organiza a trajetória profissional em um perfil estruturado. O gerador de currículo e a análise para sistemas de triagem estão em construção.
+
+<p><a href="https://github.com/E-A-D-S/Journey-Rocketseat-TripUsecase"><picture><source media="(max-width: 940px)" srcset="assets/cenas/api-estreito.svg"><img src="assets/cenas/api.svg" width="100%" align="top" alt="API de viagens. Animação: com o token em mãos, as rotas de alterar e apagar são liberadas."></picture></a></p>
+
+**[API de viagens](https://github.com/E-A-D-S/Journey-Rocketseat-TripUsecase)**. API REST em C# .NET com JWT, versões de rota e testes.
