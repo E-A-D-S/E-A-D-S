@@ -11,6 +11,9 @@ GRUPOS = [
 ]
 
 
+GRANDE = {"mysql": 1.42, "n8n": 1.15, "aws": 1.15}  # desenhos com muito respiro dentro do próprio arquivo
+
+
 def marca(arq, x, y, t):
     s = (AQUI / "marcas" / f"{arq}.svg").read_text()
     vb, cor, m = re.search(r'viewBox="([^"]+)" fill="([^"]+)">(.*)</svg>', s, re.S).groups()
@@ -60,7 +63,7 @@ def painel(largo):
     corpo += T.bloco(qs, PEDIDO, rx=5 if largo else 3)
     for i, (gi, a, nm) in enumerate(todas):
         x, y = P[i]
-        corpo += ret(x - tile / 2, y - tile / 2, tile, tile, CAL, 3 if largo else 2) + marca(a, x - ic / 2, y - ic / 2, ic)
+        corpo += ret(x - tile / 2, y - tile / 2, tile, tile, CAL, 3 if largo else 2) + marca(a, x - (ic * GRANDE.get(a, 1)) / 2, y - (ic * GRANDE.get(a, 1)) / 2, ic * GRANDE.get(a, 1))
         corpo += cam(texto(nm, tl, x, y + tile / 2 + e + tl * .95, cabe(nm, dx * .94 if largo else dx - 5, tl, 650, wmax=92), 650, "m"), CAL)
 
     # no meio, as quatro etapas dividem a mesma altura; a da vez toma o espaço das outras

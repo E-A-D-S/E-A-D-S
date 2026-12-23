@@ -69,11 +69,11 @@ def botao(nome):
 CONTATO = [("linkedin", "LinkedIn"), ("email", "E-mail"), ("whatsapp", "WhatsApp"), ("instagram", "Instagram")]
 
 
-def gera(pasta, qtd=(3, 18, 6)):
+def gera(pasta, qtd=(2, 18, 6)):
     for s, g in (("", True), ("-estreito", False)):
-        (pasta / f"titulo-certificacoes{s}.svg").write_text(titulo("CERTIFICAÇÕES", 10, f"{qtd[0]} da AWS", g, 15, 4.2, alt_txt="Certificações"))
-        (pasta / f"titulo-ferramentas{s}.svg").write_text(titulo("O QUE EU USO", 11, f"{qtd[1]} ferramentas", g, 16, 5.0, alt_txt="O que eu uso"))
-        (pasta / f"titulo-projetos{s}.svg").write_text(titulo("PROJETOS", 2, f"{qtd[2]} para ver", g, 15.5, 4.6, alt_txt="Projetos"))
+        (pasta / f"titulo-certificacoes{s}.svg").write_text(titulo("CERTIFICAÇÕES", 10, f"{qtd[0]} da AWS", g, 13, 2.4, alt_txt="Certificações"))
+        (pasta / f"titulo-ferramentas{s}.svg").write_text(titulo("O QUE EU USO", 11, f"{qtd[1]} ferramentas", g, 14, 3.2, alt_txt="O que eu uso"))
+        (pasta / f"titulo-projetos{s}.svg").write_text(titulo("PROJETOS", 2, f"{qtd[2]} para ver", g, 13.5, 2.8, alt_txt="Projetos"))
         (pasta / f"portfolio{s}.svg").write_text(titulo("ABRIR O PORTFÓLIO", 16, "", g, 22, 18.2, faixa=True, alt_txt="Abrir o portfólio"))
     for a, nm in CONTATO:
         (pasta / f"contato-{a}.svg").write_text(botao(nm))

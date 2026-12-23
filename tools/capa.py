@@ -85,12 +85,99 @@ def nome(g):
                 d += letra(ch, cx[i][0], topo, cx[i][1], h, w)
             return d + janela("O", cx[-1][0], topo, cx[-1][1], h, sx, sy, r)[0]
         out.append(T.desenho(tudo, tr, fill=TINTA))
-    return "".join(out), pecas
+
+    def dentro_(t, q):
+        _, topo, h, cx, sx, sy, _w, _r = pecas(t, q)
+        return miolo("O", cx[-1][0], topo, cx[-1][1], h, sx, sy)
+    return "".join(out), dentro_
 
 
-def interior(pecas, t, q):
-    _, topo, h, cx, sx, sy, _w, _r = pecas(t, q)
-    return miolo("O", cx[-1][0], topo, cx[-1][1], h, sx, sy)
+def nome_estreito(g):
+    """No celular o nome nunca é espremido: encolhe para duas linhas inteiras e cada O solta a própria janela."""
+    X, W, Y, hR, vao, ev, hL = g["x"], g["W"], g["y"], g["hR"], g["vao"], g["ev"], g["hL"]
+    fim = Y + 2 * hR + vao
+    P = (("EDUARDO", 6), ("ARAÚJO", 5))
+    lr = [larguras(p, j, g["janR"], W, ev) for p, j in P]
+    la = [larguras(p, j, g["janA"], W, ev) for p, j in P]
+
+    def fase(t, q, i=None):
+        """Quanto a janela q está aberta."""
+        at = 0 if i is None else abs(i - P[q][1]) * .04
+        if q == 0:
+            return elastica((t - A1 - at) / (A2 - A1 - .25), .03) if t < V1 else 1 - elastica((t - V1) / (V2 - V1), .02)
+        return elastica((t - V1) / (V2 - V1), .02) if t < F1 else 1 - elastica((t - F1 - at) / (F2 - F1 - .25), .03)
+
+    def baixa(t, i, n_):
+        """0 = nome alto; 1 = nome em linha. Vale para as duas linhas ao mesmo tempo."""
+        at = (n_ - 1 - i) * .025
+        if t < V1:
+            return elastica((t - A1 - at) / (A2 - A1) / .7, .03)
+        return 1 - elastica((t - F1 - .4 - at) / (F2 - F1 - .55), .03)
+
+    def topo(t, q):
+        if q == 0:
+            return Y
+        if t < V1:  # apoiada na base, para nunca invadir a frase de baixo
+            return fim - mistura(hR, hL, min(1.02, max(0, baixa(t, 5, 6))))
+        if t < F1:
+            return mistura(fim - hL, Y + hL + vao, fase(t, 1))
+        return mistura(Y + hR + vao, Y + hL + vao, min(1.02, max(0, baixa(t, 5, 6))))
+
+    def cols(t, q):
+        n_ = len(P[q][0])
+        k = min(1.02, max(0, baixa(t, P[q][1], n_)))
+        out, xx = [], X
+        for a, b in zip(lr[q], la[q]):
+            w = mistura(a, b, k)
+            out.append((xx, w))
+            xx += w + ev
+        return out, k
+
+    def o_nome(t, q):
+        cs, k = cols(t, q)
+        h = mistura(hR, hL, k)
+        s = mistura(g["tracoR"], g["tracoL"], k)
+        return cs[P[q][1]][0], topo(t, q), cs[P[q][1]][1], h, s, min(s, h * .27)
+
+    def filha(t, q):
+        o = o_nome(t, q)
+        k = min(1.02, max(0, fase(t, q)))
+        a = topo(t, q) + mistura(hR, hL, cols(t, q)[1]) + g["ar"]
+        z = (topo(t, 1) - vao + g["ar"]) if q == 0 else fim
+        b = descida(o[:4], (X, a, W, max(z - a, 2 * g["traco"] + 6)), k)
+        tr = mistura(o[4], g["traco"], k)
+        return b, tr, min(tr, b[3] * .3), mistura(1, g["raio"], k)
+    tre = [(A1, A2), (V1, V2), (F1, F2)]
+    fundos, tracos_, letras_ = "", "", ""
+    for q in (0, 1):
+        def vz(t, q=q):
+            o = o_nome(t, q)
+            return janela("O", *o, 1)[1]
+
+        def lt(t, q=q):
+            cs, _k = cols(t, q)
+            p, j = P[q]
+            d = []
+            for i, ch in enumerate(p[:-1]):
+                h = mistura(hR, hL, min(1.02, max(0, baixa(t, i, len(p)))))
+                y = fim - h if q == 1 and t < V1 else topo(t, q)
+                d += letra(ch, cs[i][0], y, cs[i][1], h, 900)
+            return d + janela("O", *o_nome(t, q), 1)[0]
+
+        def fl(parte, q=q):
+            def f(t):
+                b, sx, sy, r = filha(t, q)
+                return janela("O", *b, sx, sy, r)[parte]
+            return f
+        st = dict(stroke=CAL, stroke_width=1)
+        fundos += T.desenho(vz, tre, fill=CAL, **st)
+        letras_ += T.desenho(lt, tre, fill=TINTA)
+        tracos_ += T.desenho(fl(1), tre, fill=CAL, **st) + T.desenho(fl(0), tre, fill=TINTA)
+
+    def dentro_(t, q):
+        b, sx, sy, _r = filha(t, q)
+        return miolo("O", *b, sx, sy)
+    return fundos + letras_ + tracos_, dentro_
 
 
 def dentro(b, x, y, w, h):
@@ -104,13 +191,13 @@ def centro(b, lado):
 
 def segue(pecas, q, lado, a, b, passos=8):
     """Quadros do bloco parado no meio da janela q enquanto ela muda de tamanho."""
-    return [(a + (b - a) * i / passos, centro(interior(pecas, a + (b - a) * i / passos, q), lado), "l") for i in range(passos + 1)]
+    return [(a + (b - a) * i / passos, centro(pecas(a + (b - a) * i / passos, q), lado), "l") for i in range(passos + 1)]
 
 
 def historia(g, pecas):
-    largo, lado = g["largo"], g["lado"]
-    j1, j2 = interior(pecas, A2 + .5, 0), interior(pecas, V2 + .5, 1)
-    q1, q2 = centro(interior(pecas, 0, 0), lado), centro(interior(pecas, 0, 1), lado)
+    largo, lado = True, g["lado"]
+    j1, j2 = pecas(A2 + .5, 0), pecas(V2 + .5, 1)
+    q1, q2 = centro(pecas(0, 0), lado), centro(pecas(0, 1), lado)
     meio1, meio2 = centro(j1, lado), centro(j2, lado)
     out = []
 
@@ -118,7 +205,7 @@ def historia(g, pecas):
     pal = ["Quero", "criar", "um", "aplicativo"]
     tam, pad = g["frase"], g["pad"]
     alt, esp = tam * 1.28, tam * .14
-    y = j1[1] + (j1[3] - len(g["quebra"]) * (alt + esp) + esp) / 2
+    y = j1[1] + (j1[3] - len(g["quebra"]) * (alt + esp) + esp) / 2 + g.get("desce", 0)
     frase, letras = [], ""
     for ln in g["quebra"]:
         x = j1[0] + g["margem"]
@@ -214,7 +301,7 @@ def historia(g, pecas):
     out.append(rede)
 
     # a linha que está baixa narra a que está alta
-    b1, b2 = interior(pecas, A2 + .5, 1), interior(pecas, V2 + .5, 0)
+    b1, b2 = (pecas(A2 + .5, 1), pecas(V2 + .5, 0)) if g["largo"] else (dentro(j1, 0, .025, 1, .14), dentro(j2, 0, .025, 1, .14))
     for b, frase_, a, z in ((b1, "eu descrevo", LE + .3, APP - .1), (b1, "a IA constrói comigo", APP + .35, FIM1 + .2), (b2, "a nuvem põe no ar", NOS + .3, FIM2)):
         tn = g["narra"]
         d = texto(frase_, tn, b[0] + tn * .7, b[1] + b[3] / 2 + tn * .33, cabe(frase_, b[2] - tn * 1.2, tn, 700, wmax=100), 700)
@@ -243,7 +330,7 @@ def textos_largo(b, j):
     x = p[0] + 2
     return [
         (texto("livre no mês", 21, s[0] + 18, s[1] + 34, 90, 600), VERDE, 0),
-        (texto("+ R$", 40, s[0] + 18, s[1] + 92, 70, 800) + texto("1.095", 55, s[0] + 18, s[1] + 150, 80, 850), CAL, .05),
+        (texto("+ R$", 40, s[0] + 18, s[1] + 92, 70, 800) + texto("595", 55, s[0] + 18, s[1] + 150, 80, 850), CAL, .05),
         (texto("posso gastar 500 reais numa alexa?", 21, p[0] + p[2] / 2, p[1] + p[3] / 2 + 7, cabe("posso gastar 500 reais numa alexa?", p[2] - 24, 21, 650), 650, "m"), TINTA, .15),
         (texto("Cabe, mas aperta.", 34, x, p[1] + p[3] + 45, wght=480, nome="serif"), TINTA, .75),
         (texto("Sobrariam R$ 95 livres neste mês.", 21, x, p[1] + p[3] + 80, wght=420, nome="serif"), TINTA, 1.0),
@@ -253,12 +340,15 @@ def textos_largo(b, j):
 
 def textos_estreito(b, j):
     s, p, c, d = b
-    x = s[0] + 1
+    x = p[0] + 1
     return [
-        (texto("+ R$ 1.095", 22, s[0] + s[2] / 2, s[1] + s[3] / 2 + 7.5, 78, 800, "m"), VERDE, 0),
-        (texto("posso gastar", 14.5, p[0] + 7, p[1] + 17, 80, 650) + texto("500 reais numa alexa?", 14.5, p[0] + 7, p[1] + 34, cabe("500 reais numa alexa?", p[2] - 13, 14.5, 650), 650), TINTA, .15),
-        (texto("Cabe,", 21, x, p[1] + p[3] + 25, wght=500, nome="serif") + texto("mas aperta.", 21, x, p[1] + p[3] + 47, wght=500, nome="serif"), TINTA, .75),
-        (texto("Deixei pra lá", 15, d[0] + d[2] / 2, d[1] + d[3] / 2 + 5.2, 85, 750, "m"), TINTA, .35)]
+        (texto("livre no mês", 12.5, s[0] + 7, s[1] + 18, cabe("livre no mês", s[2] - 12, 12.5, 600), 600), VERDE, 0),
+        (texto("+ R$", 20, s[0] + 7, s[1] + 54, 72, 800) + texto("595", 34, s[0] + 7, s[1] + 88, 88, 850), CAL, .05),
+        (texto("posso gastar", 14, p[0] + 7, p[1] + 18, 85, 650) + texto("500 reais numa alexa?", 14, p[0] + 7, p[1] + 34.5, cabe("500 reais numa alexa?", p[2] - 12, 14, 650), 650), TINTA, .15),
+        (texto("Cabe, mas aperta.", 18.5, x, p[1] + p[3] + 20, wght=500, nome="serif"), TINTA, .75),
+        (texto("Sobrariam R$ 95 livres.", 14, x, p[1] + p[3] + 37, wght=440, nome="serif"), TINTA, 1.0),
+        (texto("Comprei", 13.5, c[0] + c[2] / 2, c[1] + c[3] / 2 + 4.7, 74, 620, "m"), TINTA, .3),
+        (texto("Deixei pra lá", 13.5, d[0] + d[2] / 2, d[1] + d[3] / 2 + 4.7, 82, 750, "m"), TINTA, .35)]
 
 
 LARGO = dict(largo=True, x=28, W=944, y=34, hR=190, vao=60, hA=300, hB=80, nar=(47, 56), ev=5, alt=572, traco=20, tracoR=40, raio=.8, narra=30,
@@ -266,16 +356,16 @@ LARGO = dict(largo=True, x=28, W=944, y=34, hR=190, vao=60, hA=300, hB=80, nar=(
              app=[(.045, .11, .30, .78), (.385, .11, .57, .20), (.385, .70, .20, .19), (.605, .70, .35, .19)], textos=textos_largo,
              rede=(.06, .29, .88, .42), gap=8, larga=1.7, rot=24, pt=18,
              base=[("IA, vibe coding, low-code e nuvem AWS", 542, 940)], btam=52)
-ESTREITO = dict(largo=False, x=10, W=300, y=14, hR=130, vao=29, hA=210, hB=50, nar=(15, 18), ev=2, alt=403, traco=8, tracoR=15, raio=.55, narra=17,
-                janR=74, lado=22, frase=28, pad=6, fw=78, quebra=[(0,), (1, 2), (3,)], margem=7,
-                app=[(.055, .055, .89, .17), (.055, .26, .89, .195), (.055, .955, .001, .001), (.055, .77, .89, .175)], textos=textos_estreito,
-                rede=(.08, .07, .22, .86), gap=4, larga=1.1, rot=17, pt=6,
-                base=[("IA, vibe coding,", 350, 300), ("low-code e nuvem AWS", 384, 300)], btam=33)
+ESTREITO = dict(largo=False, x=10, W=300, y=14, hR=137, vao=29, hL=46, ar=7, ev=2, alt=417, traco=7, tracoR=15, tracoL=10, raio=.5, narra=15,
+                janR=74, janA=52, lado=22, frase=30, pad=6.5, fw=84, quebra=[(0, 1, 2), (3,)], margem=13, desce=11,
+                app=[(.04, .20, .29, .72), (.37, .20, .59, .255), (.37, .765, .215, .155), (.605, .765, .355, .155)], textos=textos_estreito,
+                rede=(.05, .36, .90, .34), gap=4, larga=1.6, rot=14.5, pt=8,
+                base=[("IA, vibe coding,", 364, 300), ("low-code e nuvem AWS", 398, 300)], btam=33)
 ALT = "Eduardo Araújo. IA, vibe coding, low-code e nuvem AWS."
 
 
 def capa(g):
-    letras, pecas = nome(g)
+    letras, pecas = nome(g) if g["largo"] else nome_estreito(g)
     w = g["W"] + 2 * g["x"]
     corpo = ret(0, 0, w, g["alt"], VERDE) + letras + historia(g, pecas) + frase_base(g)
     return svg(w, g["alt"], corpo, ALT)

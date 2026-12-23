@@ -12,7 +12,8 @@ CORTE = 940  # até esta largura de janela entra o desenho estreito
 
 n_ferr = sum(len(g[2]) for g in ferramentas.GRUPOS)
 capa.gera(CENAS)
-secoes.gera(CENAS, (len(CERTIFICACOES), n_ferr, len(PROJETOS)))
+n_cert = sum(l[4] == "AWS Certified" for l in certificacoes.LINHAS)  # o re/Start é formação, não certificação
+secoes.gera(CENAS, (n_cert, n_ferr, len(PROJETOS)))
 certificacoes.gera(CENAS, CERTIFICACOES)
 ferramentas.gera(CENAS)
 cartoes.gera(CENAS, {k: nome for k, nome, *_ in PROJETOS})

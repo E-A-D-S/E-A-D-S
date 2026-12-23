@@ -436,3 +436,79 @@ def acento(ch, h):
     xs = [q[0] for p in ac for _, ps in p for q in ps]
     m = (min(xs) + max(xs)) / 2
     return [(op, [((px - m) * s, (CAP - py) * s) for px, py in ps]) for p in ac for op, ps in p]
+
+
+def descida(o, w, p):
+    """Caixa da janela que sai da letra (o) e abre embaixo do nome (w): primeiro desce, depois alarga."""
+    c = lambda v: min(1.03, max(0, v))
+    lado = c((p - .3) / .7)
+    sobe, desce = c(p / .85), c(p)
+    x, y0, y1 = mistura(o[0], w[0], lado), mistura(o[1], w[1], sobe), mistura(o[1] + o[3], w[1] + w[3], desce)
+    return x, y0, mistura(o[2], w[2], lado), y1 - y0
+
+
+def larguras(p, jan, janR, W, vao):
+    """Larguras naturais das letras para a palavra ocupar W; a letra-janela recebe janR."""
+    rel = [.4 if c == " " else glifo(c, 100, 900)[0] for c in p]
+    liv = W - vao * (len(p) - 1) - janR
+    tot = sum(r for i, r in enumerate(rel) if i != jan)
+    return [janR if i == jan else r / tot * liv for i, r in enumerate(rel)]
+
+
+def palavra_com_descida(T, p, jan, tipo, cx, hA, vaoj, traco, tracoR, trecos_nome, janR, janA, linha, solta, trechos, tinta, fundo, vao=2, raio=.55, Hn=None):
+    """Tela estreita: o nome encolhe para uma linha inteira, sempre legível, e a janela desce da letra e abre
+    na largura toda. linha(t, i, n) -> 0 (nome alto) a 1 (nome em linha); solta(t) -> 0 a 1 é a janela. Devolve (fundos, traços, dentro)."""
+    x, y, W, H = cx
+    Hn = Hn or H
+    assert p[jan] == tipo, f"{p}: a letra {jan} é {p[jan]}, não {tipo}"
+    lR, lA = larguras(p, jan, janR, W, vao), larguras(p, jan, janA, W, vao)
+    N = len(p)
+
+    def cols(t):
+        k = min(1.03, max(0, linha(t, jan, N)))
+        out, xx = [], x
+        for a, b in zip(lR, lA):
+            w = mistura(a, b, k)
+            out.append((xx, w))
+            xx += w + vao
+        return out, k
+
+    def no_nome(t):
+        cs, k = cols(t)
+        s = mistura(tracoR, trecos_nome, k)
+        h = mistura(Hn, hA, k)
+        return cs[jan][0], cs[jan][1], h, s, min(s, h * .27)
+
+    def filha(t):
+        k = min(1.03, max(0, solta(t)))
+        ox, ow, _h, s, sy = no_nome(t)
+        o = (ox, y, ow, _h)
+        b = descida(o, (x, y + hA + vaoj, W, H - hA - vaoj), k)
+        tr = mistura(s, traco, k)
+        return b, tr, mistura(1, raio, k)
+
+    def desenho_filha(parte):
+        def f(t):
+            b, tr, r = filha(t)
+            return janela(tipo, b[0], b[1], b[2], b[3], tr, min(tr, b[3] * .3), r)[parte]
+        return f
+
+    def letras(t):
+        cs, _k = cols(t)
+        d = []
+        for i, ch in enumerate(p):
+            if ch != " " and i != jan:
+                d += letra(ch, cs[i][0], y, cs[i][1], mistura(Hn, hA, min(1.03, max(0, linha(t, i, N)))), 900)
+        jx, jw, h, sx, sy = no_nome(t)
+        return d + janela(tipo, jx, y, jw, h, sx, sy, 1)[0]
+
+    def vazio_nome(t):
+        jx, jw, h, sx, sy = no_nome(t)
+        return janela(tipo, jx, y, jw, h, sx, sy, 1)[1]
+
+    def dentro(t):
+        b, tr, _r = filha(t)
+        return miolo(tipo, *b, tr, min(tr, b[3] * .3))
+    st = dict(stroke=fundo, stroke_width=1)
+    return (T.desenho(vazio_nome, trechos, fill=fundo, **st), T.desenho(letras, trechos, fill=tinta),
+            T.desenho(desenho_filha(1), trechos, fill=fundo, **st) + T.desenho(desenho_filha(0), trechos, fill=tinta), dentro, desenho_filha(1))
