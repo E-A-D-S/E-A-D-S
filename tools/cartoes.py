@@ -362,7 +362,7 @@ CARTOES = {
     "contador": dict(sub=(172, "de acessos", "na nuvem AWS"), p="CONTADOR", j=1, tipo="O", cena=contador, dur=6.6, S=3.2, campo=MATA, tinta=VERDE, fundo=TINTA, nar=46, vf=(150, 60, 36)),
     "poupa": dict(sub=(180, "decida antes", "de gastar"), p="POUPA", j=1, tipo="O", cena=poupa, dur=8.6, S=2.0, campo="#D9D8D2", tinta="#1B3442", fundo="#F4F3EF", nar=48, vf=(210, 82, 60)),
     "pedix": dict(sub=(180, "do cardápio", "ao pedido"), p="PEDIX", j=2, tipo="D", cena=pedix, dur=6.5, S=4.1, campo="#FFC90E", tinta="#0A0A0A", fundo="#2B2614", nar=48, vf=(200, 76, 64)),
-    "clinica": dict(p="ESCOLA", j=3, tipo="O", cena=clinica, dur=7.2, S=2.6, campo="#1E3F75", tinta="#F3EBDD", fundo="#F3EBDD", nar=(46, 17), vf=(200, 62), cima="CLÍNICA", recorta=True),
+    "clinica": dict(p="ESCOLA", j=3, tipo="O", cena=clinica, dur=6.4, S=2.6, campo="#1E3F75", tinta="#F3EBDD", fundo="#F3EBDD", nar=(46, 17), vf=(200, 62), cima="CLÍNICA", recorta=True),
     "jobmatch": dict(sub=(172, "seu perfil", "organizado"), p="JOBMATCH", j=1, tipo="O", cena=jobmatch, dur=6.3, S=3.6, campo="#CFE3DA", tinta="#16252C", fundo="#F6FAF8", nar=43, vf=(140, 58, 38)),
     "api": dict(p="API", j=1, tipo="P", cena=api, dur=5.7, S=1.4, campo=TINTA, tinta=CAL, fundo="#0B1217", nar=(56, 26), vf=(330, 102), perna="DE VIAGENS"),
 }
