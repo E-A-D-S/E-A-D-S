@@ -11,8 +11,8 @@ LINHAS = [  # arquivo, palavras, (linha, letra) da janela, tipo, legenda, texto 
 
 def linha(pal, j, tipo, leg, data, janela_txt, atraso, largo, ultima, titulo_):
     W, mx = (1000, 28) if largo else (320, 10)
-    T = Tempo(17)
-    a = 3.6 + atraso
+    T = Tempo(12.5)
+    a = 2.2 + atraso
     b, z, y_ = a + 1.1, a + 5.6, a + 6.7
     if largo:
         H, tl, topo, h = 184, 48, 68, 92
