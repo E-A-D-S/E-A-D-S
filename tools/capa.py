@@ -243,7 +243,7 @@ def textos_largo(b, j):
     x = p[0] + 2
     return [
         (texto("livre no mês", 21, s[0] + 18, s[1] + 34, 90, 600), VERDE, 0),
-        (texto("+ R$", 40, s[0] + 18, s[1] + 92, 70, 800) + texto("1.095", 62, s[0] + 18, s[1] + 154, 80, 850), CAL, .05),
+        (texto("+ R$", 40, s[0] + 18, s[1] + 92, 70, 800) + texto("1.095", 55, s[0] + 18, s[1] + 150, 80, 850), CAL, .05),
         (texto("posso gastar 500 reais numa alexa?", 21, p[0] + p[2] / 2, p[1] + p[3] / 2 + 7, cabe("posso gastar 500 reais numa alexa?", p[2] - 24, 21, 650), 650, "m"), TINTA, .15),
         (texto("Cabe, mas aperta.", 34, x, p[1] + p[3] + 45, wght=480, nome="serif"), TINTA, .75),
         (texto("Sobrariam R$ 95 livres neste mês.", 21, x, p[1] + p[3] + 80, wght=420, nome="serif"), TINTA, 1.0),
@@ -262,7 +262,7 @@ def textos_estreito(b, j):
 
 
 LARGO = dict(largo=True, x=28, W=944, y=34, hR=190, vao=60, hA=300, hB=80, nar=(47, 56), ev=5, alt=572, traco=20, tracoR=40, raio=.8, narra=30,
-             janR=172, lado=54, frase=62, pad=16, fw=88, quebra=[(0, 1, 2), (3,)], margem=26,
+             janR=172, lado=54, frase=59, pad=15, fw=88, quebra=[(0, 1, 2), (3,)], margem=26,
              app=[(.045, .11, .30, .78), (.385, .11, .57, .20), (.385, .70, .20, .19), (.605, .70, .35, .19)], textos=textos_largo,
              rede=(.06, .29, .88, .42), gap=8, larga=1.7, rot=24, pt=18,
              base=[("IA, vibe coding, low-code e nuvem AWS", 542, 940)], btam=52)
