@@ -17,7 +17,7 @@ def titulo(p, j, dentro_txt, largo, dur=15, a=4.2, faixa=False, alt_txt=None):
             topo, H = topo + (20 if largo else 13), H + (38 if largo else 24)
     campo, tinta, fundo = (TINTA, VERDE, MATA) if faixa else (VERDE, TINTA, CAL)
     T = Tempo(dur)
-    b, z, y_ = a + 1.1, a + 5.2, a + 6.4
+    b, z, y_ = (a + .95, a + 2.85, a + 3.75) if faixa else (a + 1.1, a + 5.2, a + 6.4)
 
     def aberto(t, i, n_):
         at = abs(i - j) * .025
@@ -45,7 +45,7 @@ def titulo(p, j, dentro_txt, largo, dur=15, a=4.2, faixa=False, alt_txt=None):
         esq = (d1[0] + m, d1[1] + m, g_, g_)
         dir_ = (d1[0] + d1[2] - m - g_, esq[1], g_, g_)
         cheio = (esq[0], esq[1], d1[2] - 2 * m, g_)
-        mv = [(b + .5, esq), (b + .95, cheio, "i"), (b + 1.4, dir_, "o"), (b + 2.0, dir_), (b + 2.45, cheio, "i"), (b + 2.9, esq, "o"), (z - .4, q(b + .5))]
+        mv = [(b + .35, esq), (b + .7, cheio, "i"), (b + 1.1, dir_, "o"), (b + 1.35, dir_), (z - .05, q(b + .5))]
         corpo += T.bloco(seg + mv + vol, PEDIDO)
     else:  # o bloco se estica e vira o resumo da seção
         cheio = (d1[0] + m, d1[1] + m, d1[2] - 2 * m, d1[3] - 2 * m)
@@ -74,6 +74,6 @@ def gera(pasta, qtd=(3, 18, 6)):
         (pasta / f"titulo-certificacoes{s}.svg").write_text(titulo("CERTIFICAÇÕES", 10, f"{qtd[0]} da AWS", g, 15, 4.2, alt_txt="Certificações"))
         (pasta / f"titulo-ferramentas{s}.svg").write_text(titulo("O QUE EU USO", 11, f"{qtd[1]} ferramentas", g, 16, 5.0, alt_txt="O que eu uso"))
         (pasta / f"titulo-projetos{s}.svg").write_text(titulo("PROJETOS", 2, f"{qtd[2]} para ver", g, 15.5, 4.6, alt_txt="Projetos"))
-        (pasta / f"portfolio{s}.svg").write_text(titulo("ABRIR O PORTFÓLIO", 16, "", g, 12, 2.4, faixa=True, alt_txt="Abrir o portfólio"))
+        (pasta / f"portfolio{s}.svg").write_text(titulo("ABRIR O PORTFÓLIO", 16, "", g, 22, 18.2, faixa=True, alt_txt="Abrir o portfólio"))
     for a, nm in CONTATO:
         (pasta / f"contato-{a}.svg").write_text(botao(nm))

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Gera todas as imagens e monta o README.md. Uso: python3 tools/montar-readme.py"""
 import pathlib
+import re
 import capa, cartoes, certificacoes, ferramentas, secoes
 from dados import *
 
@@ -16,10 +17,21 @@ certificacoes.gera(CENAS, CERTIFICACOES)
 ferramentas.gera(CENAS)
 cartoes.gera(CENAS, {k: nome for k, nome, *_ in PROJETOS})
 
+# cópia parada em arquivo próprio: o Chrome não repassa "reduzir movimento" para dentro de <img>
+PARADAS = CENAS / "paradas"
+PARADAS.mkdir(exist_ok=True)
+for f in CENAS.glob("*.svg"):
+    m = re.match(r'(<svg.*?</title>)<style>.*?</style>.*<g class="p">(.*)</g></svg>', f.read_text(), re.S)
+    if m:
+        (PARADAS / f.name).write_text(f"{m[1]}{m[2]}</svg>\n")
+
 
 def cena(arq, alt, link=None, estreito=None):
     e = estreito or f"{arq}-estreito"
-    p = (f'<picture><source media="(max-width: {CORTE}px)" srcset="assets/cenas/{e}.svg">'
+    calmo = "(prefers-reduced-motion: reduce)"
+    p = (f'<picture><source media="{calmo} and (max-width: {CORTE}px)" srcset="assets/cenas/paradas/{e}.svg">'
+         f'<source media="{calmo}" srcset="assets/cenas/paradas/{arq}.svg">'
+         f'<source media="(max-width: {CORTE}px)" srcset="assets/cenas/{e}.svg">'
          f'<img src="assets/cenas/{arq}.svg" width="100%" align="top" alt="{alt}"></picture>')
     return f'<a href="{link}">{p}</a>' if link else p
 
