@@ -151,19 +151,19 @@ def pedix(c):
     am, esc, cin = "#FFC90E", "#0C0B08", "#CFC8B4"
     out = ""
     if c.l:
-        card, botao = q(.04, .09, .34, .82), None
+        card, botao = q(.04, .09, .35, .82), None
         out += c.peca(card, 0, esc, rx=10)
         f = cachorro(card[0] + card[2] / 2, card[1] + 50, .92)
         out += c.vis(f, .5)
         out += c.vis(c.t("DOG SIMPLES", 30, card[0] + 16, card[1] + 118, CAL, nome="bebas"), .65)
         out += c.vis(c.t("R$ 18,00", 34, card[0] + 16, card[1] + 162, am, nome="bebas"), .75)
-        botao = (card[0] + card[2] - 126, card[1] + 134, 112, 36)
+        botao = (card[0] + card[2] - 117, card[1] + 134, 102, 36)
         cols = [q(.43 + i * .185, .27, .165, .64) for i in range(3)]
         rt = 19
     else:
         card = q(.07, .05, .86, .47)
         out += c.peca(card, 0, esc, rx=7)
-        out += c.vis(cachorro(card[0] + card[2] / 2, card[1] + 33, .62), .5)
+        out += c.vis(cachorro(card[0] + card[2] / 2, card[1] + 30, .55), .5)
         out += c.vis(c.t("DOG SIMPLES", 19, card[0] + 9, card[1] + 73, CAL, nome="bebas"), .65)
         out += c.vis(c.t("R$ 18,00", 22, card[0] + 9, card[1] + 97, am, nome="bebas"), .75)
         botao = (card[0] + card[2] - 78, card[1] + 78, 70, 23)

@@ -61,9 +61,9 @@ def titulo(p, j, dentro_txt, largo, dur=15, a=4.2, faixa=False, alt_txt=None):
 
 
 def botao(nome):
-    tam, h = 19, 44
-    w = round(largura(nome, tam, 95, 750) + 36)
-    return svg(w, h, ret(0, 0, w, h, VERDE) + cam(texto(nome, tam, w / 2, h / 2 + 6.4, 95, 750, "m"), TINTA), nome)
+    tam, h = 18, 44
+    w = round(largura(nome, tam, 82, 750) + 30)
+    return svg(w, h, ret(0, 0, w, h, VERDE) + cam(texto(nome, tam, w / 2, h / 2 + 6.1, 82, 750, "m"), TINTA), nome)
 
 
 CONTATO = [("linkedin", "LinkedIn"), ("email", "E-mail"), ("whatsapp", "WhatsApp"), ("instagram", "Instagram")]

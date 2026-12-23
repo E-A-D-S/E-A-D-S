@@ -4,7 +4,7 @@ CREDLY = "https://www.credly.com/users/eduardo-araujo-dos-santos"
 
 ABERTURA = "Eduardo Araújo. IA, vibe coding, low-code e nuvem AWS. Animação: o pedido “Quero criar um aplicativo” vira a tela do app Poupa e, depois, cinco serviços da AWS trabalhando em sequência."
 
-SOBRE = """**Eu descrevo, a IA constrói comigo e a nuvem põe no ar.** Uso o Claude Code e o Lovable para tirar ideias do papel, automatizo com o n8n e publico na AWS.
+SOBRE = """**Eu descrevo, a IA constrói comigo e a nuvem põe no ar.** Uso o Claude Code e o Lovable para tirar ideias do papel, automatizo com o n8n e publico na nuvem.
 
 Sou formado em Sistemas de Informação pela ULBRA e já passei por suporte, infraestrutura e desenvolvimento. Hoje estudo nuvem a fundo."""
 

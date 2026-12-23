@@ -266,11 +266,11 @@ LARGO = dict(largo=True, x=28, W=944, y=34, hR=190, vao=60, hA=300, hB=80, nar=(
              app=[(.045, .11, .30, .78), (.385, .11, .57, .20), (.385, .70, .20, .19), (.605, .70, .35, .19)], textos=textos_largo,
              rede=(.06, .29, .88, .42), gap=8, larga=1.7, rot=24, pt=18,
              base=[("IA, vibe coding, low-code e nuvem AWS", 542, 940)], btam=52)
-ESTREITO = dict(largo=False, x=10, W=300, y=14, hR=146, vao=30, hA=236, hB=56, nar=(15, 18), ev=2, alt=440, traco=8, tracoR=15, raio=.55, narra=18,
-                janR=74, lado=22, frase=30, pad=6, fw=78, quebra=[(0,), (1, 2), (3,)], margem=7,
+ESTREITO = dict(largo=False, x=10, W=300, y=14, hR=130, vao=29, hA=210, hB=50, nar=(15, 18), ev=2, alt=403, traco=8, tracoR=15, raio=.55, narra=17,
+                janR=74, lado=22, frase=28, pad=6, fw=78, quebra=[(0,), (1, 2), (3,)], margem=7,
                 app=[(.055, .055, .89, .17), (.055, .26, .89, .195), (.055, .955, .001, .001), (.055, .77, .89, .175)], textos=textos_estreito,
-                rede=(.08, .07, .22, .86), gap=4, larga=1.1, rot=18, pt=6,
-                base=[("IA, vibe coding,", 385, 300), ("low-code e nuvem AWS", 420, 300)], btam=33)
+                rede=(.08, .07, .22, .86), gap=4, larga=1.1, rot=17, pt=6,
+                base=[("IA, vibe coding,", 350, 300), ("low-code e nuvem AWS", 384, 300)], btam=33)
 ALT = "Eduardo Araújo. IA, vibe coding, low-code e nuvem AWS."
 
 

@@ -1,6 +1,6 @@
 <p><a href="https://portfolio-eduardo-nu.vercel.app"><picture><source media="(max-width: 940px)" srcset="assets/cenas/capa-estreita.svg"><img src="assets/cenas/capa.svg" width="100%" align="top" alt="Eduardo Araújo. IA, vibe coding, low-code e nuvem AWS. Animação: o pedido “Quero criar um aplicativo” vira a tela do app Poupa e, depois, cinco serviços da AWS trabalhando em sequência."></picture></a><a href="https://portfolio-eduardo-nu.vercel.app"><picture><source media="(max-width: 940px)" srcset="assets/cenas/portfolio-estreito.svg"><img src="assets/cenas/portfolio.svg" width="100%" align="top" alt="Abrir o portfólio"></picture></a></p>
 
-**Eu descrevo, a IA constrói comigo e a nuvem põe no ar.** Uso o Claude Code e o Lovable para tirar ideias do papel, automatizo com o n8n e publico na AWS.
+**Eu descrevo, a IA constrói comigo e a nuvem põe no ar.** Uso o Claude Code e o Lovable para tirar ideias do papel, automatizo com o n8n e publico na nuvem.
 
 Sou formado em Sistemas de Informação pela ULBRA e já passei por suporte, infraestrutura e desenvolvimento. Hoje estudo nuvem a fundo.
 
