@@ -263,7 +263,7 @@ def clinica(c):
         a, b_ = y + h * fy, chao + h * .1
         return f"M{n(px)} {n(a)}L{n(px + lw * k)} {n(a)}L{n(px + lw * k * 1.7 + h * .5)} {n(b_)}L{n(px + lw * .7 + h * .5)} {n(b_)}Z"
     pts = [(0, sol(x + w * .60, 1.5, .3)), (R, sol(x - w * .22, .8, .02)), (A, sol(x - w * .15, .8, .02)), (B - 1.6, sol(x + w * .62, 1.5, .3))]
-    out += f'<path d="{pts[0][1]}" fill="#FFF3C9" opacity="0">{T.anima("d", pts)}{T.anima("opacity", [(0, 0), (R, .85), (B - 2.6, .85), (B - 1.5, 0)])}{T.anima("fill", [(0, "#FFF3C9"), (B - 4, "#FFF3C9"), (B - 2.2, "#FFB35C")])}</path>'
+    out += f'<path d="{pts[0][1]}" fill="#FFF3C9" opacity="0">{T.anima("d", pts)}{T.anima("opacity", [(0, 0), (R - .1, 0), (R, .85, "l"), (B - 2.6, .85), (B - 1.5, 0)])}{T.anima("fill", [(0, "#FFF3C9"), (B - 4, "#FFF3C9"), (B - 2.2, "#FFB35C")])}</path>'
     k = h / (205 if c.l else 175)
     # planta, poltronas e abajur
     if c.l:
@@ -326,7 +326,7 @@ def api(c):
     for i, ((m, r, cor, o), b) in enumerate(zip(linhas, cx)):
         out += c.peca(b, i * .07, "#1D2A33")
         tag, tranc = (b[0], b[1], mw, b[3]), "#8996A0"
-        cq = [(0, cor)] + ([(S + .5, tranc, "l"), (abre[i] + .4, tranc), (abre[i] + .55, cor)] if abre[i] else [])
+        cq = [(0, cor)] + ([(S + .4, cor), (S + .5, tranc, "l"), (abre[i] + .4, tranc), (abre[i] + .55, cor)] if abre[i] else [])
         out += c.vis(T.bloco([(0, tag)], cq), .55 + i * .07, dy=0)
         y = b[1] + b[3] / 2 + tam * .34
         tx = c.t(m, tam if c.l else 13, b[0] + mw / 2, y, "#0B1217", 85, 800, "m", larg=mw - 6)
@@ -353,7 +353,7 @@ def api(c):
                    [(0, 0), (R + 1.0, 0), (R + 1.2, 1), (pega + .3, 1), (pega + .35, 0, "l")])
     out += ficha([(0, a)], [(0, 1), (S, 1), (S + .2, 0), (pega + .25, 0), (pega + .32, 1)], None)
     for i in (2, 3):
-        out += ficha([(0, lugar(i)), (S + .3, a, "l"), (abre[i] - .25, a), (abre[i] + .45, lugar(i))], [(0, 1), (S, 1), (S + .2, 0), (abre[i] - .27, 0), (abre[i] - .25, 1, "l")], None)
+        out += ficha([(0, lugar(i)), (S + .28, lugar(i)), (S + .3, a, "l"), (abre[i] - .25, a), (abre[i] + .45, lugar(i))], [(0, 1), (S, 1), (S + .2, 0), (abre[i] - .27, 0), (abre[i] - .25, 1, "l")], None)
     return out
 
 
